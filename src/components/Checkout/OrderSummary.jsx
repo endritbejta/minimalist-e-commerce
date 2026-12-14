@@ -16,22 +16,26 @@ function SummaryLine({ item }) {
   const customization = describeCustomization(item.customization);
 
   return (
-    <li className="flex gap-4 py-4">
-      <div className="relative w-16 h-16 flex-shrink-0 rounded-lg bg-gray-100 overflow-hidden">
-        {item.image ? (
-          <SmartImage
-            src={item.image}
-            alt={item.title}
-            className="w-full h-full"
-            imgClassName="w-full h-full object-cover"
-          />
-        ) : (
-          <span className="flex h-full items-center justify-center text-[9px] uppercase tracking-widest text-gray-500">
-            No image
-          </span>
-        )}
+    <li className="flex items-center gap-3 py-3">
+      {/* The clipping lives on an inner box: on the outer one it cut the
+          quantity badge, which sits half outside the corner, in half. */}
+      <div className="relative w-14 h-14 flex-shrink-0">
+        <div className="w-full h-full rounded-lg bg-gray-100 overflow-hidden">
+          {item.image ? (
+            <SmartImage
+              src={item.image}
+              alt={item.title}
+              className="w-full h-full"
+              imgClassName="w-full h-full object-cover"
+            />
+          ) : (
+            <span className="flex h-full items-center justify-center text-[9px] uppercase tracking-widest text-gray-500">
+              No image
+            </span>
+          )}
+        </div>
         <span
-          className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 flex items-center justify-center rounded-full bg-gray-900 text-white text-[10px] font-bold tabular-nums"
+          className="absolute -top-2 -right-2 ring-2 ring-gray-50 min-w-[20px] h-5 px-1 flex items-center justify-center rounded-full bg-gray-900 text-white text-[10px] font-bold tabular-nums"
           aria-hidden="true"
         >
           {item.quantity}
@@ -42,12 +46,12 @@ function SummaryLine({ item }) {
         {/* Two lines rather than one truncated: there is room for a full
             product name here, and a cut-off title on a receipt is the one
             place it is worth the extra line. */}
-        <p className="text-sm font-bold uppercase tracking-tight text-gray-900 line-clamp-2">
+        <p className="text-sm font-bold uppercase tracking-tight leading-snug text-gray-900 line-clamp-2">
           {item.title}
         </p>
         {/* The badge is decorative, so the quantity is spelled out here for
             anyone listening rather than looking. */}
-        <p className="text-[10px] uppercase tracking-widest text-gray-500">
+        <p className="mt-0.5 text-[10px] uppercase tracking-widest text-gray-500">
           Qty {item.quantity}
         </p>
         {customization && (
@@ -94,7 +98,7 @@ function OrderSummary({
   return (
     <section
       aria-label={title}
-      className="rounded-2xl border border-gray-200 bg-gray-50 p-6"
+      className="rounded-2xl border border-gray-200 bg-gray-50 p-5"
     >
       <div className="flex items-baseline justify-between gap-4 mb-1">
         <h2 className="text-xs font-bold uppercase tracking-widest text-gray-500">
@@ -111,13 +115,13 @@ function OrderSummary({
         )}
       </div>
 
-      <ul className="divide-y divide-gray-200 mb-4">
+      <ul className="divide-y divide-gray-200">
         {items.map((item) => (
           <SummaryLine key={item.lineId} item={item} />
         ))}
       </ul>
 
-      <div className="border-t border-gray-200 pt-4">
+      <div className="border-t border-gray-200 pt-3">
         <TotalsRow label="Subtotal">{formatPrice(totals.subtotal)}</TotalsRow>
 
         {totals.discount > 0 && (
@@ -134,7 +138,7 @@ function OrderSummary({
           {formatPrice(totals.tax)}
         </TotalsRow>
 
-        <div className="mt-3 pt-3 border-t border-gray-200">
+        <div className="mt-2 pt-3 border-t border-gray-200">
           <TotalsRow label="Total" emphasis>
             {formatPrice(totals.total)}
           </TotalsRow>

@@ -19,7 +19,7 @@
  */
 function TotalsRow({ label, children, emphasis = false, note }) {
     return (
-        <div className={`flex items-start justify-between gap-4 ${emphasis ? 'mb-3' : 'mb-1'}`}>
+        <div className={`flex items-start justify-between gap-4 ${emphasis ? 'mb-3' : 'mb-1'} last:mb-0`}>
             <span className="text-xs font-bold uppercase tracking-widest text-gray-500">
                 {label}
                 {note && (
