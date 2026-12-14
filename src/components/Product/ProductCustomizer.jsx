@@ -76,7 +76,7 @@ function OptionGroup({ label, options, value, onChange }) {
             role="radio"
             aria-checked={value === option.id}
             onClick={() => onChange(option.id)}
-            className={`py-2 px-3 rounded-lg border-2 transition-all text-[10px] font-bold uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 ${
+            className={`py-2 px-3 rounded-lg border-2 transition-colors text-[10px] font-bold uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 ${
               value === option.id
                 ? 'border-black bg-black text-white shadow-md'
                 : 'border-gray-100 hover:border-gray-200 text-gray-500'
@@ -182,7 +182,7 @@ function ProductCustomizer({ isOpen, onClose, onApply, currentCustomization }) {
 
                 {(showFront || showBack) && (
                   <div
-                    className="absolute z-10 flex items-center justify-center transition-all duration-500 ease-in-out"
+                    className="absolute z-10 flex items-center justify-center transition-[top,left,width,height] duration-300 ease-in-out"
                     style={placement}
                   >
                     <img
@@ -209,7 +209,7 @@ function ProductCustomizer({ isOpen, onClose, onApply, currentCustomization }) {
                   role="radio"
                   aria-checked={viewMode === side}
                   onClick={() => setViewMode(side)}
-                  className={`px-6 py-2 rounded-full text-[9px] font-bold uppercase tracking-widest transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black ${
+                  className={`px-6 py-2 rounded-full text-[9px] font-bold uppercase tracking-widest transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black ${
                     viewMode === side
                       ? 'bg-black text-white shadow-lg'
                       : 'text-gray-500 hover:text-gray-700'
@@ -236,7 +236,7 @@ function ProductCustomizer({ isOpen, onClose, onApply, currentCustomization }) {
                     aria-checked={selectedEmblem?.id === emblem.id}
                     aria-label={emblem.name}
                     onClick={() => setSelectedEmblem(emblem)}
-                    className={`relative w-12 h-12 rounded-xl border-2 transition-all flex items-center justify-center bg-white shadow-sm overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 ${
+                    className={`relative w-12 h-12 rounded-xl border-2 transition-[transform,opacity,border-color,box-shadow] duration-150 flex items-center justify-center bg-white shadow-sm overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 ${
                       selectedEmblem?.id === emblem.id
                         ? 'border-black scale-105 shadow-md z-10'
                         : 'border-transparent opacity-50 hover:opacity-100 hover:scale-105'
@@ -319,7 +319,7 @@ function ProductCustomizer({ isOpen, onClose, onApply, currentCustomization }) {
         <button
           type="button"
           onClick={handleApply}
-          className="w-full py-4 bg-black text-white rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+          className="w-full py-4 bg-black text-white rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-gray-800 transition-[transform,background-color,box-shadow] duration-150 shadow-xl active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
         >
           Finish Customization
         </button>

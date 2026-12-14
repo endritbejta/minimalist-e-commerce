@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { IoEyeOutline } from 'react-icons/io5';
 import { useModal } from '../../context/ModalContext';
@@ -21,12 +21,20 @@ const MAX_STAGGER = 0.4;
  * @param {Object} props - Component props.
  * @param {Object} props.product - The product object to display.
  * @param {number} [props.delay=0] - Position in the grid, used for staggered entrance.
+ *   Pass 0 for cards that arrive after the first load, so they appear together.
  * @param {boolean} [props.priority=false] - Whether the image should have high fetch priority.
  */
 const ProductCard = memo(({ product, delay = 0, priority = false }) => {
   const { openModal } = useModal();
+  // The entrance plays once per card. Dropping the class when it ends means a
+  // re-sort, which moves the card's DOM node, cannot restart it.
+  const [hasEntered, setHasEntered] = useState(false);
 
   if (!product) return null;
+
+  const handleAnimationEnd = (event) => {
+    if (event.target === event.currentTarget) setHasEntered(true);
+  };
 
   const handleQuickView = (event) => {
     event.preventDefault();
@@ -38,8 +46,13 @@ const ProductCard = memo(({ product, delay = 0, priority = false }) => {
 
   return (
     <div
-      className="product-card group relative animate-fadeIn"
-      style={{ animationDelay: `${Math.min(delay * STAGGER_STEP, MAX_STAGGER)}s` }}
+      className={`product-card group relative ${hasEntered ? '' : 'animate-fadeIn'}`}
+      style={
+        hasEntered
+          ? undefined
+          : { animationDelay: `${Math.min(delay * STAGGER_STEP, MAX_STAGGER)}s` }
+      }
+      onAnimationEnd={handleAnimationEnd}
     >
       <div className="relative block">
         {/* Hidden from assistive tech: the title link below points to the same

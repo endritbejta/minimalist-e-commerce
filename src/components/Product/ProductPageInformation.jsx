@@ -89,7 +89,7 @@ function ProductPageInformation({
           <button
             type="button"
             onClick={openCustomizer}
-            className="flex items-center gap-3 w-full p-4 rounded-xl border-2 border-dashed border-gray-200 hover:border-black hover:bg-gray-50 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+            className="flex items-center gap-3 w-full p-4 rounded-xl border-2 border-dashed border-gray-200 hover:border-black hover:bg-gray-50 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
           >
             <div className="p-2 bg-gray-100 rounded-lg group-hover:bg-black group-hover:text-white transition-colors">
               <IoColorWandOutline size={20} />

@@ -22,7 +22,7 @@ export default {
       },
       keyframes: {
         fadeIn: {
-          from: { opacity: '0', transform: 'translateY(15px)' },
+          from: { opacity: '0', transform: 'translateY(8px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
         slideIn: {
@@ -56,13 +56,18 @@ export default {
       animation: {
         // `both` holds the from-state during the stagger delay, so elements
         // start hidden without needing a separate opacity-0 class.
-        fadeIn: 'fadeIn 0.5s ease-out both',
+        fadeIn: 'fadeIn 0.3s ease-out both',
         slideIn: 'slideIn 0.3s ease-out both',
-        revealUp: 'revealUp 0.8s cubic-bezier(0.2, 0.6, 0.2, 1) both',
-        revealDown: 'revealDown 0.8s cubic-bezier(0.2, 0.6, 0.2, 1) both',
+        revealUp: 'revealUp 0.55s cubic-bezier(0.2, 0.6, 0.2, 1) both',
+        revealDown: 'revealDown 0.55s cubic-bezier(0.2, 0.6, 0.2, 1) both',
         bounceUp: 'bounceUp 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) both',
         'loading-bar': 'loadingBar 2s cubic-bezier(0.65, 0, 0.35, 1) infinite',
         'sweep-left': 'sweepLeft 0.6s linear infinite',
+      },
+      // A strong ease-out for things entering or leaving the screen: quick off
+      // the mark so the UI feels responsive, then a soft landing.
+      transitionTimingFunction: {
+        'out-quart': 'cubic-bezier(0.25, 1, 0.5, 1)',
       },
       boxShadow: {
         swatch:

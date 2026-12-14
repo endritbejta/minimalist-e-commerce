@@ -340,7 +340,7 @@ function HeroBanner() {
             onClick={() => goToSlide(index)}
             aria-label={`Show slide ${index + 1}: ${slide.title}`}
             aria-current={current === index}
-            className={`h-3 rounded-full transition-all origin-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 ${
+            className={`h-3 rounded-full transition-[width,background-color] duration-300 origin-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 ${
               current === index ? 'bg-white w-10' : 'bg-white/40 w-3'
             }`}
           />

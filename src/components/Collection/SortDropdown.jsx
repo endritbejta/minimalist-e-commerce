@@ -71,7 +71,7 @@ const SortDropdown = ({ sortBy, setSortBy }) => {
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-haspopup="menu"
-        className="flex items-center gap-2 bg-gray-100 p-2.5 rounded-md hover:bg-gray-200 transition-all text-gray-700 h-full px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
+        className="flex items-center gap-2 bg-gray-100 p-2.5 rounded-md hover:bg-gray-200 transition-colors text-gray-700 h-full px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
       >
         <CurrentIcon size={16} aria-hidden="true" />
         <span className="text-[10px] font-bold uppercase tracking-widest">
@@ -83,7 +83,7 @@ const SortDropdown = ({ sortBy, setSortBy }) => {
       <div
         role="menu"
         aria-label="Sort products"
-        className={`absolute left-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-xl transition-all z-menu overflow-hidden transform origin-top-left ${
+        className={`absolute left-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-xl transition-[opacity,transform,visibility] duration-150 ease-out z-menu overflow-hidden transform origin-top-left ${
           isOpen ? 'opacity-100 visible scale-100' : 'opacity-0 invisible scale-95'
         }`}
       >

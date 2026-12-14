@@ -67,8 +67,8 @@ const GlobalSearch = () => {
   const searchOverlay = createPortal(
     <>
       <div
-        className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-search-backdrop transition-opacity duration-300 ${
-          isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-search-backdrop transition-opacity ease-out ${
+          isOpen ? 'opacity-100 duration-300' : 'opacity-0 pointer-events-none duration-200'
         }`}
         onClick={handleClose}
         aria-hidden="true"
@@ -76,8 +76,8 @@ const GlobalSearch = () => {
 
       <div
         inert={!isOpen}
-        className={`fixed inset-x-0 top-0 z-search flex flex-col transition-transform duration-500 ease-in-out transform ${
-          isOpen ? 'translate-y-0' : '-translate-y-full pointer-events-none'
+        className={`fixed inset-x-0 top-0 z-search flex flex-col transition-transform ease-out-quart ${
+          isOpen ? 'duration-300 translate-y-0' : 'duration-200 -translate-y-full pointer-events-none'
         }`}
       >
         <section

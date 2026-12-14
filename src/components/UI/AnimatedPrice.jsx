@@ -71,8 +71,8 @@ function AnimatedPrice({ value, duration = 600 }) {
           is what assistive technology announces. */}
       <span
         aria-hidden="true"
-        className={`block transition-all duration-300 ${
-          isAnimating ? 'is-animating-price' : 'text-inherit scale-100'
+        className={`block ${
+          isAnimating ? 'is-animating-price' : ''
         }`}
         style={{ '--price-sweep-duration': `${animDuration}ms` }}
       >

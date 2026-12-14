@@ -15,6 +15,14 @@ const TABS = [
  */
 function FeaturedTabs() {
   const [activeTabId, setActiveTabId] = useState(TABS[0].id);
+  // The stagger is a first-load effect. After a switch, the new set of cards
+  // fades in together instead of replaying the cascade.
+  const [hasSwitched, setHasSwitched] = useState(false);
+
+  const selectTab = (tabId) => {
+    setActiveTabId(tabId);
+    setHasSwitched(true);
+  };
   const baseId = useId();
 
   const activeTab = TABS.find((tab) => tab.id === activeTabId) ?? TABS[0];
@@ -33,7 +41,7 @@ function FeaturedTabs() {
 
     event.preventDefault();
     const nextTab = TABS[nextIndex];
-    setActiveTabId(nextTab.id);
+    selectTab(nextTab.id);
     document.getElementById(`${baseId}-tab-${nextTab.id}`)?.focus();
   };
 
@@ -60,8 +68,8 @@ function FeaturedTabs() {
                 aria-selected={isActive}
                 aria-controls={`${baseId}-panel-${tab.id}`}
                 tabIndex={isActive ? 0 : -1}
-                onClick={() => setActiveTabId(tab.id)}
-                className={`pb-4 text-sm font-bold uppercase tracking-widest transition-all relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black ${
+                onClick={() => selectTab(tab.id)}
+                className={`pb-4 text-sm font-bold uppercase tracking-widest transition-colors relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black ${
                   isActive ? 'text-black' : 'text-gray-500'
                 }`}
               >
@@ -81,7 +89,7 @@ function FeaturedTabs() {
         className="grid grid-cols-2 md:grid-cols-4 gap-6"
       >
         {activeTab.products.map((product, index) => (
-          <ProductCard key={product.id} product={product} delay={index} />
+          <ProductCard key={product.id} product={product} delay={hasSwitched ? 0 : index} />
         ))}
       </div>
 
