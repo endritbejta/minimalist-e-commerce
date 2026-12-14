@@ -50,7 +50,7 @@ function CartDrawerFooter({ cartTotal, discount = 0, orderTotal = cartTotal, onC
                 <button
                     type="button"
                     onClick={onCheckout}
-                    className="block w-full text-center bg-black text-white py-3 rounded-full font-bold transition-colors duration-150 hover:bg-gray-800 shadow-lg mb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+                    className="block w-full text-center bg-black text-white py-3 rounded-full font-bold transition-colors duration-press hover:bg-gray-800 shadow-lg mb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
                 >
                     Back to checkout
                 </button>
@@ -58,7 +58,7 @@ function CartDrawerFooter({ cartTotal, discount = 0, orderTotal = cartTotal, onC
                 <Link
                     to="/checkout"
                     onClick={onCheckout}
-                    className="block w-full text-center bg-black text-white py-3 rounded-full font-bold transition-colors duration-150 hover:bg-gray-800 shadow-lg mb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+                    className="block w-full text-center bg-black text-white py-3 rounded-full font-bold transition-colors duration-press hover:bg-gray-800 shadow-lg mb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
                 >
                     Checkout
                 </Link>

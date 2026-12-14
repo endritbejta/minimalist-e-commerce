@@ -61,7 +61,7 @@ function CartItem({
                             src={item.image}
                             alt={item.title}
                             className="w-full h-full"
-                            imgClassName="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            imgClassName="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"
                         />
                     ) : (
                         <div className="w-full h-full flex items-center justify-center text-[10px] text-gray-500 uppercase tracking-widest">

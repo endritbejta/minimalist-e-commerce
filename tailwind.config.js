@@ -1,3 +1,5 @@
+import { DURATION } from './src/lib/motion.js';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
@@ -66,6 +68,11 @@ export default {
       },
       // A strong ease-out for things entering or leaving the screen: quick off
       // the mark so the UI feels responsive, then a soft landing.
+      transitionDuration: {
+        press: `${DURATION.press}ms`,
+        'overlay-in': `${DURATION.overlayIn}ms`,
+        'overlay-out': `${DURATION.overlayOut}ms`,
+      },
       transitionTimingFunction: {
         'out-quart': 'cubic-bezier(0.25, 1, 0.5, 1)',
       },

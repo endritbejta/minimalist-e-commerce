@@ -236,10 +236,10 @@ function ProductCustomizer({ isOpen, onClose, onApply, currentCustomization }) {
                     aria-checked={selectedEmblem?.id === emblem.id}
                     aria-label={emblem.name}
                     onClick={() => setSelectedEmblem(emblem)}
-                    className={`relative w-12 h-12 rounded-xl border-2 transition-[transform,opacity,border-color,box-shadow] duration-150 flex items-center justify-center bg-white shadow-sm overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 ${
+                    className={`relative w-12 h-12 rounded-xl border-2 transition-[transform,opacity,border-color,box-shadow] duration-press flex items-center justify-center bg-white shadow-sm overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 ${
                       selectedEmblem?.id === emblem.id
-                        ? 'border-black scale-105 shadow-md z-10'
-                        : 'border-transparent opacity-50 hover:opacity-100 hover:scale-105'
+                        ? 'border-black shadow-md z-10'
+                        : 'border-transparent opacity-50 hover:opacity-100'
                     }`}
                   >
                     <img src={emblem.path} alt="" aria-hidden="true" className="w-full h-full object-cover" />
@@ -319,7 +319,7 @@ function ProductCustomizer({ isOpen, onClose, onApply, currentCustomization }) {
         <button
           type="button"
           onClick={handleApply}
-          className="w-full py-4 bg-black text-white rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-gray-800 transition-[transform,background-color,box-shadow] duration-150 shadow-xl active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+          className="w-full py-4 bg-black text-white rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-gray-800 transition-[transform,background-color,box-shadow] duration-press shadow-xl active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
         >
           Finish Customization
         </button>

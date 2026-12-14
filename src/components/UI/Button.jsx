@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 const BASE_STYLES =
-  "inline-block font-bold transition-[transform,background-color,color,box-shadow] duration-150 ease-out active:scale-[0.97] text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2";
+  "inline-block font-bold transition-[transform,background-color,color,box-shadow] duration-press ease-out active:scale-[0.97] text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2";
 
 const VARIANTS = {
   primary: "bg-black text-white px-10 py-4 rounded-full hover:bg-gray-800 shadow-lg",

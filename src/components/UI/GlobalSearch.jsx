@@ -63,12 +63,15 @@ const GlobalSearch = () => {
   }, [normalizedQuery]);
 
   const hasSearchTerm = normalizedQuery.length >= MIN_QUERY_LENGTH;
+  // True while typing has run ahead of the debounced query. The results on
+  // screen are for an older query then, so they dim until they catch up.
+  const isPending = normalizeSearchTerm(query) !== normalizedQuery;
 
   const searchOverlay = createPortal(
     <>
       <div
-        className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-search-backdrop transition-opacity ease-out ${
-          isOpen ? 'opacity-100 duration-300' : 'opacity-0 pointer-events-none duration-200'
+        className={`fixed inset-0 bg-black/40 md:backdrop-blur-sm z-search-backdrop transition-opacity ease-out ${
+          isOpen ? 'opacity-100 duration-overlay-in' : 'opacity-0 pointer-events-none duration-overlay-out'
         }`}
         onClick={handleClose}
         aria-hidden="true"
@@ -77,7 +80,7 @@ const GlobalSearch = () => {
       <div
         inert={!isOpen}
         className={`fixed inset-x-0 top-0 z-search flex flex-col transition-transform ease-out-quart ${
-          isOpen ? 'duration-300 translate-y-0' : 'duration-200 -translate-y-full pointer-events-none'
+          isOpen ? 'duration-overlay-in translate-y-0' : 'duration-overlay-out -translate-y-full pointer-events-none'
         }`}
       >
         <section
@@ -128,7 +131,12 @@ const GlobalSearch = () => {
                 </div>
 
                 {results.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div
+                    aria-busy={isPending || undefined}
+                    className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 transition-opacity duration-press ${
+                      isPending ? 'opacity-50' : 'opacity-100'
+                    }`}
+                  >
                     {results.map((product) => (
                       <Link
                         key={product.id}
