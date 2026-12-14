@@ -81,7 +81,7 @@ function CartItem({
                                 type="button"
                                 onClick={() => onRemoveRequest(item.lineId)}
                                 disabled={isRemoving}
-                                className="text-gray-300 hover:text-red-500 transition-colors p-2 -mr-1 -mt-1"
+                                className="text-gray-500 hover:text-red-600 transition-colors p-3.5 -mr-2.5 -mt-2.5 rounded-full"
                                 aria-label={`Remove ${item.title} from cart`}
                             >
                                 <BsTrash size={16} />

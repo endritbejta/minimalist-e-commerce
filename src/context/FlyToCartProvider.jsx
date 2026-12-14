@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  CART_BUMP_DURATION_MS,
+  CART_BUMP_EASING,
   FLY_DURATION_MS,
   FLY_EASING,
   buildCartBumpKeyframes,
@@ -116,8 +118,8 @@ export const FlyToCartProvider = ({ children }) => {
     fallbackTimersRef.current.delete(id);
 
     cartTargetRef.current?.animate(buildCartBumpKeyframes(), {
-      duration: 320,
-      easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      duration: CART_BUMP_DURATION_MS,
+      easing: CART_BUMP_EASING,
     });
 
     setFlights((current) => current.filter((flight) => flight.id !== id));

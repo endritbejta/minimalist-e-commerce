@@ -17,6 +17,18 @@
     background-color: #ffffff;
     color: rgb(17 24 39);
   }
+
+  /*
+   * One focus indicator for every control that does not draw its own. Before
+   * this, icon buttons and text links fell back to each browser's default
+   * ring, which differs between browsers and is faint in Safari. Controls
+   * that already use `focus-visible:outline-none` plus a ring keep that ring,
+   * because the utility layer comes after this one.
+   */
+  :focus-visible {
+    outline: 2px solid rgb(0 0 0);
+    outline-offset: 2px;
+  }
 }
 
 /*
@@ -92,7 +104,9 @@
     rgba(255, 255, 255, 0.45) 75%,
     transparent 100%
   );
-  animation: sweepLeft 0.8s ease-in-out infinite;
+  /* One pass, timed to the count, so the shine ends when the figure settles
+     instead of looping for as long as the class happens to stay on. */
+  animation: sweepLeft var(--price-sweep-duration, 600ms) ease-out 1 both;
   pointer-events: none;
 }
 

@@ -7,6 +7,8 @@
  */
 
 export const FLY_DURATION_MS = 1000;
+export const CART_BUMP_DURATION_MS = 220;
+export const CART_BUMP_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
 // The disc never grows past this, however wide the screen gets. It is a token
 // standing in for a product, not a picture of one, so there is nothing to gain
 // from more pixels — past about this size it stops reading as a thing being
@@ -267,7 +269,6 @@ export const buildFlightKeyframes = (origin, target, path = 'dipUnder') => {
  */
 export const buildCartBumpKeyframes = () => [
   { transform: 'scale(1)' },
-  { transform: 'scale(1.28)', offset: 0.4 },
-  { transform: 'scale(0.94)', offset: 0.7 },
+  { transform: 'scale(1.12)', offset: 0.4 },
   { transform: 'scale(1)' },
 ];
