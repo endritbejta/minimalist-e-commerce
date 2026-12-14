@@ -74,6 +74,7 @@ function AnimatedPrice({ value, duration = 600 }) {
         className={`block transition-all duration-300 ${
           isAnimating ? 'is-animating-price' : 'text-inherit scale-100'
         }`}
+        style={{ '--price-sweep-duration': `${animDuration}ms` }}
       >
         {formatPrice(displayValue)}
       </span>
