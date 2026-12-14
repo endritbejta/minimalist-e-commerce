@@ -141,7 +141,7 @@ function OrderConfirmationPage() {
 
           <Link
             to="/collections/all"
-            className="inline-block bg-black text-white px-10 py-4 rounded-full font-bold hover:bg-gray-800 transition-[transform,background-color,box-shadow] duration-150 shadow-lg active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+            className="inline-block bg-black text-white px-10 py-4 rounded-full font-bold hover:bg-gray-800 transition-[transform,background-color,box-shadow] duration-press shadow-lg active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
           >
             Continue shopping
           </Link>

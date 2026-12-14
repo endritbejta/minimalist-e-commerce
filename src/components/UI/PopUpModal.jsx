@@ -51,8 +51,8 @@ const PopUpModal = ({
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-modal flex items-center justify-center bg-black/40 backdrop-blur-md w-full p-2 sm:p-6 transition-opacity duration-200 ${
-        isActive ? 'opacity-100' : 'opacity-0'
+      className={`fixed inset-0 z-modal flex items-center justify-center bg-black/40 md:backdrop-blur-md w-full p-2 sm:p-6 transition-opacity ease-out ${
+        isActive ? 'opacity-100 duration-overlay-in' : 'opacity-0 duration-overlay-out'
       }`}
       onMouseDown={handleBackdropMouseDown}
       onClick={handleBackdropClick}
@@ -63,8 +63,8 @@ const PopUpModal = ({
         role="dialog"
         aria-modal="true"
         tabIndex={-1}
-        className={`bg-white rounded-2xl shadow-2xl transform transition-[opacity,transform] duration-200 ease-out overflow-hidden flex flex-col max-h-[90vh] ${
-          isActive ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
+        className={`bg-white rounded-2xl shadow-2xl transform transition-[opacity,transform] ease-out overflow-hidden flex flex-col max-h-[90vh] ${
+          isActive ? 'scale-100 opacity-100 duration-overlay-in' : 'scale-95 opacity-0 duration-overlay-out'
         } ${className}`}
       >
         {children}

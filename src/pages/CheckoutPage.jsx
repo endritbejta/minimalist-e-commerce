@@ -35,7 +35,7 @@ function CheckoutEmptyState() {
       </p>
       <Link
         to="/collections/all"
-        className="inline-block bg-black text-white px-10 py-4 rounded-full font-bold hover:bg-gray-800 transition-[transform,background-color,box-shadow] duration-150 shadow-lg active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+        className="inline-block bg-black text-white px-10 py-4 rounded-full font-bold hover:bg-gray-800 transition-[transform,background-color,box-shadow] duration-press shadow-lg active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
       >
         Continue shopping
       </Link>
@@ -191,7 +191,7 @@ function CheckoutPage() {
             type="submit"
             disabled={state.isPlacing}
             aria-busy={state.isPlacing || undefined}
-            className="w-full sm:w-auto bg-black text-white px-10 py-4 rounded-full font-bold transition-[transform,background-color,box-shadow] duration-150 hover:bg-gray-800 active:scale-[0.97] shadow-lg disabled:opacity-60 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+            className="w-full sm:w-auto bg-black text-white px-10 py-4 rounded-full font-bold transition-[transform,background-color,box-shadow] duration-press hover:bg-gray-800 active:scale-[0.97] shadow-lg disabled:opacity-60 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
           >
             {state.isPlacing ? (
               <span className="flex items-center justify-center gap-2">

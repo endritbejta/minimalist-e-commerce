@@ -68,7 +68,7 @@ function FormField({ field, id, value, error, onChange, onBlur }) {
       )}
 
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-[11px] font-medium text-red-600">
+        <p id={`${id}-error`} role="alert" className="mt-1.5 text-[11px] font-medium text-red-600 animate-fadeIn">
           {error}
         </p>
       )}

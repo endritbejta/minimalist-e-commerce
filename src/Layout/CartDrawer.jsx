@@ -31,8 +31,8 @@ function CartDrawer() {
         <>
             {/* Backdrop */}
             <div
-                className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-cart-backdrop transition-opacity ease-out ${
-                    isOpen ? 'opacity-100 duration-300' : 'opacity-0 pointer-events-none duration-200'
+                className={`fixed inset-0 bg-black/40 md:backdrop-blur-sm z-cart-backdrop transition-opacity ease-out ${
+                    isOpen ? 'opacity-100 duration-overlay-in' : 'opacity-0 pointer-events-none duration-overlay-out'
                 }`}
                 onClick={closeCart}
                 aria-hidden="true"
@@ -46,7 +46,7 @@ function CartDrawer() {
                 aria-labelledby={titleId}
                 inert={!isOpen}
                 className={`fixed right-0 top-0 w-full max-w-md h-full bg-white z-cart shadow-2xl transition-transform ease-out-quart ${
-                    isOpen ? 'duration-300 translate-x-0' : 'duration-200 translate-x-full'
+                    isOpen ? 'duration-overlay-in translate-x-0' : 'duration-overlay-out translate-x-full'
                 }`}
             >
                 <div className="flex flex-col h-full">
