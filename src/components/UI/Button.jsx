@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 
 const BASE_STYLES =
-  "inline-block font-bold transition-all duration-300 transform active:scale-95 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2";
+  "inline-block font-bold transition-[transform,background-color,color,box-shadow] duration-150 ease-out active:scale-[0.97] text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2";
 
 const VARIANTS = {
-  primary: "bg-black text-white px-10 py-4 rounded-full hover:bg-gray-800 hover:scale-105 shadow-lg",
+  primary: "bg-black text-white px-10 py-4 rounded-full hover:bg-gray-800 shadow-lg",
   secondary:
-    "bg-white text-black px-10 py-4 rounded-full shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] hover:bg-gray-50 hover:scale-105",
+    "bg-white text-black px-10 py-4 rounded-full shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] hover:bg-gray-50",
   link: "text-black underline underline-offset-4 hover:text-gray-600 px-0 py-0",
 };
 

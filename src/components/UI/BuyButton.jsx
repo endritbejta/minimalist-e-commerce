@@ -4,7 +4,7 @@ import { useFlyToCart } from "../../context/FlyToCartContext";
 import { getPrimaryImage } from "../../lib/catalog";
 
 const BASE_STYLES =
-  "transition-all transform active:scale-95 font-bold rounded-lg text-[10px] sm:text-s focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2";
+  "transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.97] font-bold rounded-lg text-[10px] sm:text-s focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2";
 
 const VARIANTS = {
   primary: "bg-black text-white hover:bg-gray-800 py-2 sm:py-4 shadow-lg",

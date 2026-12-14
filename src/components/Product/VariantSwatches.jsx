@@ -26,7 +26,7 @@ function VariantSwatches({ variants, selectedVariant, onSelect }) {
               role="radio"
               aria-checked={isSelected}
               onClick={() => onSelect(variant)}
-              className={`relative transition-all duration-300 transform shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 ${
+              className={`relative transition-[transform,background-color,border-color,color,box-shadow] duration-150 transform shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 ${
                 hasColor
                   // A ring rather than a transparent border, so a white swatch
                   // stays visible against the white page.

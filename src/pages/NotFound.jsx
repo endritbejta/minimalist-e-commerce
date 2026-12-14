@@ -49,7 +49,7 @@ function NotFound({ title = 'Page not found' }) {
 
         <Link
           to="/"
-          className="inline-flex items-center justify-center bg-black text-white px-8 py-4 rounded-full font-bold hover:bg-gray-800 transition-all shadow-lg active:scale-95"
+          className="inline-flex items-center justify-center bg-black text-white px-8 py-4 rounded-full font-bold hover:bg-gray-800 transition-[transform,background-color,box-shadow] duration-150 shadow-lg active:scale-[0.97]"
         >
           Back to Homepage
         </Link>

@@ -35,8 +35,8 @@ function MobileMenu({ isOpen, onClose }) {
     <>
       {/* Backdrop */}
       <div
-        className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-menu-backdrop transition-opacity duration-300 ${
-          isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-menu-backdrop transition-opacity ease-out ${
+          isOpen ? 'opacity-100 duration-300' : 'opacity-0 pointer-events-none duration-200'
         }`}
         onClick={onClose}
         aria-hidden="true"
@@ -49,8 +49,8 @@ function MobileMenu({ isOpen, onClose }) {
         aria-modal="true"
         aria-labelledby={titleId}
         inert={!isOpen}
-        className={`fixed left-0 top-0 w-[80%] max-w-sm h-full bg-white z-menu shadow-2xl transition-transform duration-500 ease-in-out transform ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed left-0 top-0 w-[80%] max-w-sm h-full bg-white z-menu shadow-2xl transition-transform ease-out-quart ${
+          isOpen ? 'duration-300 translate-x-0' : 'duration-200 -translate-x-full'
         }`}
       >
         <div className="flex flex-col h-full">

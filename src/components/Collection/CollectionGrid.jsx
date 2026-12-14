@@ -77,7 +77,7 @@ function CollectionGrid({ products, title }) {
                   onClick={() => setViewCols(value)}
                   aria-pressed={isActive}
                   aria-label={label}
-                  className={`p-2 rounded-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black ${
+                  className={`p-2 rounded-md transition-[background-color,color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black ${
                     hiddenBelowLg ? 'hidden lg:inline-flex' : ''
                   } ${
                     isActive ? 'bg-white shadow-sm text-black' : 'text-gray-500 hover:text-gray-600'

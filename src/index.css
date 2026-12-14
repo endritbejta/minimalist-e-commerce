@@ -53,10 +53,6 @@
   overflow: hidden;
 }
 
-.cart-item-content {
-  will-change: transform, opacity;
-}
-
 .cart-item-removing {
   pointer-events: none;
   transform-origin: center;
@@ -64,6 +60,8 @@
 }
 
 .cart-item-removing .cart-item-content {
+  /* Promoted only while it slides out, not for as long as the row exists. */
+  will-change: transform, opacity;
   animation: cartItemContentSlideOut 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 

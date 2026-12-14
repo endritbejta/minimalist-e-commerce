@@ -63,7 +63,7 @@ const PopUpModal = ({
         role="dialog"
         aria-modal="true"
         tabIndex={-1}
-        className={`bg-white rounded-2xl shadow-2xl transform transition-all duration-200 overflow-hidden flex flex-col max-h-[90vh] ${
+        className={`bg-white rounded-2xl shadow-2xl transform transition-[opacity,transform] duration-200 ease-out overflow-hidden flex flex-col max-h-[90vh] ${
           isActive ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
         } ${className}`}
       >

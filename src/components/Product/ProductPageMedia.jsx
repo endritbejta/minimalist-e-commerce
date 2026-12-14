@@ -41,7 +41,7 @@ function ProductPageMedia({ images = [], title, side = 'front' }) {
             src={activeImage}
             alt={title}
             className="w-full h-full"
-            imgClassName="w-full h-full object-cover transition-all duration-500"
+            imgClassName="w-full h-full object-cover"
             priority
           />
         ) : (
@@ -53,7 +53,7 @@ function ProductPageMedia({ images = [], title, side = 'front' }) {
 
         {(showFrontEmblem || showBackEmblem) && (
           <div
-            className="absolute z-10 flex items-center justify-center pointer-events-none transition-all duration-500 ease-in-out"
+            className="absolute z-10 flex items-center justify-center pointer-events-none transition-[top,left,width,height] duration-300 ease-in-out"
             style={emblemStyle}
           >
             <img
@@ -80,7 +80,7 @@ function ProductPageMedia({ images = [], title, side = 'front' }) {
               aria-label={`View image ${index + 1} of ${images.length}`}
               aria-current={safeIndex === index}
               onClick={() => setActiveIndex(index)}
-              className={`relative flex-shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-xl overflow-hidden bg-gray-100 snap-start transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 ${
+              className={`relative flex-shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-xl overflow-hidden bg-gray-100 snap-start transition-[transform,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 ${
                 safeIndex === index
                   ? 'ring-2 ring-black ring-offset-1 opacity-100 scale-105'
                   : 'opacity-60 hover:opacity-100'

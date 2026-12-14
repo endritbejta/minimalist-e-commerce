@@ -42,7 +42,7 @@ function DeliveryFields({ shippingMethodId, goodsTotal, coupon, onSelect }) {
             <label
               key={method.id}
               htmlFor={optionId}
-              className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-black has-[:focus-visible]:ring-offset-2 ${
+              className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-[border-color,background-color,box-shadow] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-black has-[:focus-visible]:ring-offset-2 ${
                 isSelected
                   ? 'border-gray-900 bg-gray-50 shadow-sm'
                   : 'border-gray-200 hover:border-gray-400'
